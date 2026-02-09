@@ -13,7 +13,10 @@ export function PopularCourses() {
             </h2>
             <p className="text-slate-600">Choose a tool to master today.</p>
           </div>
-          <Link href="/dashboard/courses" className="text-blue-600 font-bold hover:text-blue-700 flex items-center gap-2">
+          <Link
+            href="/dashboard/courses"
+            className="text-blue-600 font-bold hover:text-blue-700 flex items-center gap-2"
+          >
             View all courses <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
@@ -59,7 +62,7 @@ export function PopularCourses() {
                 <div
                   className={`p-6 bg-white rounded-2xl shadow-sm ${course.color}`}
                 >
-                  {React.cloneElement(course.icon as React.ReactElement, {
+                  {React.cloneElement(course.icon as React.ReactElement<any>, {
                     size: 48,
                   })}
                 </div>

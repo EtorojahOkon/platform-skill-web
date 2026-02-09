@@ -328,7 +328,7 @@ function BadgeCard({
         <div
           className={`w-12 h-12 rounded-xl flex items-center justify-center text-white shadow-md ${unlocked ? color : "bg-slate-200 text-slate-400"}`}
         >
-          {React.cloneElement(icon as React.ReactElement, {
+          {React.cloneElement(icon as React.ReactElement<any>, {
             className: "w-6 h-6",
           })}
         </div>

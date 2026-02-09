@@ -39,7 +39,10 @@ export function CustomPathResults({ assessment }: CustomPathResultsProps) {
     }
   }, [proficiency]);
 
-  const course = assessment.assessable?.course;
+  const course =
+    assessment.assessable && "course" in assessment.assessable
+      ? assessment.assessable.course
+      : null;
 
   return (
     <div className="max-w-4xl w-full animate-in fade-in slide-in-from-bottom-8 duration-700">
@@ -178,8 +181,8 @@ export function CustomPathResults({ assessment }: CustomPathResultsProps) {
                           lesson.is_completed
                             ? "bg-green-100 text-green-600"
                             : lesson.is_locked
-                            ? "bg-slate-100 text-slate-400"
-                            : "bg-blue-100 text-blue-600"
+                              ? "bg-slate-100 text-slate-400"
+                              : "bg-blue-100 text-blue-600"
                         }`}
                         >
                           {lesson.is_completed ? (
@@ -216,7 +219,6 @@ export function CustomPathResults({ assessment }: CustomPathResultsProps) {
               </div>
             ))}
           </div>
-
 
           <div className="mt-12 text-center opacity-50 pb-20">
             <div className="w-0.5 h-16 bg-gradient-to-b from-slate-200 to-transparent mx-auto mb-4"></div>
